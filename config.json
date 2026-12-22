@@ -1,0 +1,71 @@
+{
+  "capital": 10000.0,
+  "base_currency": "USDT",
+  "target_vol": 0.20,
+  "symbols": ["BTCUSDT", "ETHUSDT", "SOLUSDT", "AVAXUSDT", "LINKUSDT", "XRPUSDT", "DOGEUSDT"],
+  "data": {
+    "start": "2024-01-01",
+    "intervals": ["4h", "1d"],
+    "data_dir": "data"
+  },
+  "strategy": {
+    "weight_trend": 0.5,
+    "weight_mom": 0.3,
+    "donchian_window": 48,
+    "ema_fast": 20,
+    "ema_slow": 50,
+    "mom_lookback_days": 30,
+    "mom_deadband": 0.0,
+    "funding_ann_threshold": 0.05,
+    "carry_weight": 0.10,
+    "vol_lookback_days": 30,
+    "max_vol_scale": 2.0,
+    "funding_smooth_events": 3,
+    "rebalance_band": 0.12,
+    "rebalance_mode": "edge",
+    "xs_weight": 0.6,
+    "xs_top_n": 2,
+    "xs_mom_lookback_days": 30,
+    "xs_mom_share": 0.6,
+    "xs_high52_share": 0.4,
+    "vol_confirm_min": 0.0,
+    "xs_carry_weight": 0.0
+  },
+  "risk": {
+    "max_gross_leverage": 2.0,
+    "max_symbol_weight": 0.35,
+    "daily_loss_stop": 0.03,
+    "drawdown_throttle": 0.15,
+    "drawdown_halt": 0.25,
+    "kill_switch_file": "KILL_SWITCH"
+  },
+  "fees": {
+    "taker_bps": 5.0,
+    "slippage_bps": 2.0
+  },
+  "live": {
+    "paper_interval_hours": 4,
+    "state_file": "state/portfolio.json",
+    "log_dir": "logs"
+  },
+  "sleeves": {
+    "enabled": true,
+    "list": [
+      { "id": "A", "name": "长线", "share": 0.6, "enabled": true },
+      { "id": "B", "name": "短线", "share": 0.3, "enabled": true,
+        "symbols": ["BTCUSDT", "ETHUSDT", "SOLUSDT"],
+        "strategy": { "donchian_window": 24, "mom_lookback_days": 7, "xs_weight": 0.3,
+                      "rebalance_band": 0.08 },
+        "risk": { "max_gross_leverage": 3.0, "max_symbol_weight": 0.5,
+                  "daily_loss_stop": 0.04, "drawdown_halt": 0.20 } },
+      { "id": "C", "name": "实验", "share": 0.1, "enabled": true,
+        "symbols": ["DOGEUSDT", "XRPUSDT", "AVAXUSDT", "LINKUSDT", "QNTUSDT"],
+        "strategy": { "donchian_window": 12, "mom_lookback_days": 3, "xs_weight": 0.0,
+                      "rebalance_band": 0.05, "max_vol_scale": 4.0 },
+        "verify": { "d2_mode": "mom", "vol_cap": 5.0 },
+        "risk": { "max_gross_leverage": 3.0, "max_symbol_weight": 0.5,
+                  "daily_loss_stop": 0.06, "drawdown_throttle": 0.10,
+                  "drawdown_halt": 0.30 } }
+    ]
+  }
+}
